@@ -18,10 +18,10 @@ RUN apk add autoconf g++ libtool make git \
     zlib-dev
 
 # Install extensions
-RUN docker-php-ext-install gd pgsql zip bcmath intl xsl
+RUN docker-php-ext-install dom gd pgsql zip bcmath intl xsl xml
 
-# Install XDebug
-RUN pecl install xdebug && docker-php-ext-enable xdebug
+# Install XDebug and the MongoDB extenion
+RUN pecl install xdebug mongodb && docker-php-ext-enable xdebug mongodb
 
 # Adjust memory limit
 RUN echo 'memory_limit = -1' >> /usr/local/etc/php/conf.d/docker-php-memlimit.ini
@@ -30,7 +30,7 @@ RUN echo 'memory_limit = -1' >> /usr/local/etc/php/conf.d/docker-php-memlimit.in
 ENV COMPOSER_HOME=/composer
 ENV PATH=$PATH:/composer/vendor/bin
 ENV COMPOSER_ALLOW_SUPERUSER=1
-RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer --2
+COPY --from=composer:2.11.3 /usr/bin/composer /usr/local/bin/composer
 
 # Laravel Installer
 RUN composer global require laravel/installer
