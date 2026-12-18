@@ -14,10 +14,19 @@ These images include the following PHP extensions, where applicable:
 - gd
 - intl
 - mongodb
-- PCOV
+- PCOV (PHP 8.0 and 8.1) or Xdebug (PHP 8.2 and later)
 - pgsql
 - xsl
 - zip
+
+## Publishing
+
+GitHub Actions publishes `amd64` and `arm64` images when changes are merged to `main`. To publish one by hand, run the `publish.sh` script in its directory. On an `amd64` machine this needs a one-time setup first:
+
+```bash
+docker run --privileged --rm tonistiigi/binfmt --install arm64
+docker buildx create --name multiarch --driver docker-container --use
+```
 
 ## Credits
 

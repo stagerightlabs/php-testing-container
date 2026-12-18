@@ -1,14 +1,9 @@
 #!/bin/bash
+set -e
+cd "$(dirname "$0")"
 
-# Build, tag and then push the PHP 8.4 image
-./build.sh
-if [ $? -ne 0 ]
-then
-    exit $?
-fi
+# Build the PHP 8.4 image for amd64 and arm64, then push it to Docker Hub
+docker buildx build --pull --platform linux/amd64,linux/arm64 \
+    -t stagerightlabs/php-test-runner:8.4 --push .
 
-docker push stagerightlabs/php-test-runner:8.4
-if [ $? -eq 0 ]
-then
-    echo "The newly built PHP 8.4 image has been pushed to docker hub."
-fi
+echo "The newly built PHP 8.4 image has been pushed to docker hub."
