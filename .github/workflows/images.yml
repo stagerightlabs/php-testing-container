@@ -17,6 +17,8 @@ permissions:
 env:
   IMAGE: stagerightlabs/php-test-runner
   PUBLISH: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+  # PIE and Composer download from GitHub, which rate limits anonymous requests.
+  COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ github.token }}"}}'
 
 jobs:
   build:
@@ -36,6 +38,7 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: ${{ matrix.php }}
+          secret-envs: composer_auth=COMPOSER_AUTH
           pull: true
           load: true
           tags: check:latest
@@ -67,6 +70,7 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: ${{ matrix.php }}
+          secret-envs: composer_auth=COMPOSER_AUTH
           outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true
 
       - name: Record digest

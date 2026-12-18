@@ -22,7 +22,7 @@ RUN docker-php-ext-install dom gd pgsql zip bcmath intl xsl xml
 
 # Install XDebug and the MongoDB extension with PIE
 COPY --from=ghcr.io/php/pie:bin /pie /usr/bin/pie
-RUN pie install xdebug/xdebug && pie install mongodb/mongodb-extension
+RUN --mount=type=secret,id=composer_auth,env=COMPOSER_AUTH pie install xdebug/xdebug && pie install mongodb/mongodb-extension
 
 # Adjust memory limit
 RUN echo 'memory_limit = -1' >> /usr/local/etc/php/conf.d/docker-php-memlimit.ini
@@ -34,7 +34,7 @@ ENV COMPOSER_ALLOW_SUPERUSER=1
 COPY --from=composer:2.11.3 /usr/bin/composer /usr/local/bin/composer
 
 # Laravel Installer
-RUN composer global require laravel/installer
+RUN --mount=type=secret,id=composer_auth,env=COMPOSER_AUTH composer global require laravel/installer
 
 # Clean
 RUN apk del autoconf g++ libtool make linux-headers
