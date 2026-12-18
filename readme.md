@@ -21,12 +21,7 @@ These images include the following PHP extensions, where applicable:
 
 ## Publishing
 
-GitHub Actions publishes `amd64` and `arm64` images when changes are merged to `main`. To publish one by hand, run the `publish.sh` script in its directory. On an `amd64` machine this needs a one-time setup first:
-
-```bash
-docker run --privileged --rm tonistiigi/binfmt --install arm64
-docker buildx create --name multiarch --driver docker-container --use
-```
+GitHub Actions publishes `amd64` and `arm64` images when changes are merged to `main`.
 
 ## Credits
 
