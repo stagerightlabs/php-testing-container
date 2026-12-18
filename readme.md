@@ -14,10 +14,14 @@ These images include the following PHP extensions, where applicable:
 - gd
 - intl
 - mongodb
-- PCOV
+- PCOV (PHP 8.0 and 8.1) or Xdebug (PHP 8.2 and later)
 - pgsql
 - xsl
 - zip
+
+## Publishing
+
+GitHub Actions publishes `amd64` and `arm64` images when changes are merged to `main`.
 
 ## Credits
 

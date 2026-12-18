@@ -19,11 +19,9 @@ RUN apk add autoconf g++ libtool make git \
 # Install extensions
 RUN docker-php-ext-install gd pgsql zip bcmath intl xsl
 
-# Install PCOV
-RUN pecl install pcov && docker-php-ext-enable pcov
-
-# Install MongoDB extension
-RUN pecl install mongodb && docker-php-ext-enable mongodb
+# Install PCOV and the MongoDB extension with PIE
+COPY --from=ghcr.io/php/pie:bin /pie /usr/bin/pie
+RUN --mount=type=secret,id=composer_auth,env=COMPOSER_AUTH pie install pecl/pcov && pie install mongodb/mongodb-extension
 
 # Adjust memory limit
 RUN echo 'memory_limit = -1' >> /usr/local/etc/php/conf.d/docker-php-memlimit.ini
